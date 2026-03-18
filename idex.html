@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+    <nav>
+      <a href="about.html">About Us</a>
+      <span aria-hidden="true">·</span>
+      <a href="product.html">Products</a>
+    </nav>
+
+  <main>
+    <section class="form-panel">
+      <form id="expense-form">
+        <input type="text" id="title" placeholder="Expense title" required />
+        <input type="number" id="amount" placeholder="Amount" min="0" step="0.01" required />
+        <select id="category" required>
+          <option value="" disabled selected>Select category</option>
+          <option value="food">Food</option>
+          <option value="transport">Transport</option>
+          <option value="shopping">Shopping</option>
+          <option value="bills">Bills</option>
+        </select>
+        <input type="date" id="date" required />
+
+        <div class="button-row">
+          <button type="button" id="clear-expenses">Reset</button>
+          <button type="submit" id="add-expense">Add Expense</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="table-panel">
+      <h2 class="total-status">Total spent: $<span id="total-spent">0.00</span></h2>
+      <table>
+        <thead class="table-header">
+          <tr>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="expense-list"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
